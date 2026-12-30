@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بدر AI — مساعد الذكاء الاصطناعي الشخصي</title>
+  <meta name="description" content="بدر AI هو مساعد ذكاء اصطناعي شخصي وتطبيق ويب للمحادثة من تطوير بدر الدين حامد البدري ابو هنتش." />
+  <meta name="keywords" content="بدر AI, Badr AI, بدر الدين البدري, ذكاء اصطناعي, شات AI" />
+  <meta name="robots" content="index, follow" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Marked.js for Markdown Rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Highlight.js for Code Syntax Highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        chatbg: {
+                            dark: '#212121',
+                            light: '#FFFFFF',
+                        },
+                        sidebar: {
+                            dark: '#171717',
+                            light: '#F9F9F9',
+                        },
+                        inputbg: {
+                            dark: '#2F2F2F',
+                            light: '#F4F4F4',
+                        },
+                        hoverbg: {
+                            dark: '#2A2A2A',
+                            light: '#ECECEC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(156, 163, 175, 0.5);
+        }
+
+        /* Markdown Content Styling */
+        .markdown-body {
+            line-height: 1.75;
+            font-size: 0.96rem;
+        }
+        .markdown-body p {
+            margin-bottom: 0.75rem;
+        }
+        .markdown-body p:last-child {
+            margin-bottom: 0;
+        }
+        .markdown-body ul, .markdown-body ol {
+            margin-right: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .markdown-body ul {
+            list-style-type: disc;
+        }
+        .markdown-body ol {
+            list-style-type: decimal;
+        }
+        .markdown-body li {
+            margin-bottom: 0.35rem;
+        }
+        .markdown-body h1, .markdown-body h2, .markdown-body h3 {
+            font-weight: 700;
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        .markdown-body h1 { font-size: 1.35rem; }
+        .markdown-body h2 { font-size: 1.2rem; }
+        .markdown-body h3 { font-size: 1.05rem; }
+        .markdown-body blockquote {
+            border-right: 3px solid #10b981;
+            padding-right: 1rem;
+            margin: 0.75rem 0;
+            opacity: 0.85;
+        }
+        .markdown-body pre {
+            direction: ltr;
+            text-align: left;
+            background: #121212 !important;
+            border-radius: 0.75rem;
+            margin: 0.75rem 0;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .markdown-body code:not(pre code) {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.85em;
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.375rem;
+            direction: ltr;
+            display: inline-block;
+        }
+        .dark .markdown-body code:not(pre code) {
+            background: rgba(255,255,255,0.1);
+            color: #e2e8f0;
+        }
+        html:not(.dark) .markdown-body code:not(pre code) {
+            background: rgba(0,0,0,0.06);
+            color: #1e293b;
+        }
+
+        /* Typing indicator animation */
+        @keyframes pulse-dot {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+        .dot-1 { animation: pulse-dot 1.4s infinite ease-in-out both; animation-delay: -0.32s; }
+        .dot-2 { animation: pulse-dot 1.4s infinite ease-in-out both; animation-delay: -0.16s; }
+        .dot-3 { animation: pulse-dot 1.4s infinite ease-in-out both; }
+
+        /* Smooth transitions */
+        .sidebar-transition {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-chatbg-light dark:bg-chatbg-dark text-gray-800 dark:text-gray-100 antialiased selection:bg-emerald-500/30">
+
+    <!-- Main Container -->
+    <div class="flex h-screen w-full overflow-hidden relative">
+
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="sidebar-backdrop" class="fixed inset-0 bg-black/50 z-20 hidden lg:hidden transition-opacity" onclick="toggleSidebar(false)"></div>
+
+        <!-- Collapsible Sidebar (Right side for RTL) -->
+        <aside id="sidebar" class="sidebar-transition fixed lg:relative inset-y-0 right-0 z-30 w-72 bg-sidebar-light dark:bg-sidebar-dark border-l border-gray-200 dark:border-white/10 flex flex-col shrink-0 translate-x-full lg:translate-x-0">
+            
+            <!-- Sidebar Header: New Chat & Close -->
+            <div class="p-3 flex items-center gap-2">
+                <button onclick="createNewChat()" class="flex-1 flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-transparent hover:bg-hoverbg-light dark:hover:bg-hoverbg-dark border border-gray-200 dark:border-white/10 transition-colors text-sm font-medium">
+                    <i data-lucide="square-pen" class="w-4 h-4 text-emerald-500"></i>
+                    <span>محادثة جديدة</span>
+                </button>
+                <button onclick="toggleSidebar(false)" class="p-2.5 rounded-xl hover:bg-hoverbg-light dark:hover:bg-hoverbg-dark text-gray-500 dark:text-gray-400 transition-colors lg:hidden" title="إغلاق القائمة">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Chat History List -->
+            <div class="flex-1 overflow-y-auto px-3 py-2 space-y-1">
+                <div class="px-2 pb-2 text-xs font-semibold text-gray-400 dark:text-gray-500">المحادثات السابقة</div>
+                <div id="chat-history-list" class="space-y-1">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- User Profile Footer -->
+            <div class="p-3 border-t border-gray-200 dark:border-white/10">
+                <div class="flex items-center justify-between p-2 rounded-xl hover:bg-hoverbg-light dark:hover:bg-hoverbg-dark transition-colors">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white font-bold text-base shrink-0 shadow-sm">
+                            ب
+                        </div>
+                        <div class="truncate">
+                            <div class="text-sm font-semibold truncate">بدر الدين</div>
+                            <div class="text-xs text-gray-500 dark:text-gray-400 truncate">علوم حاسب • جامعة أسيوط</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="flex-1 flex flex-col min-w-0 h-full relative">
+            
+            <!-- Top Header -->
+            <header class="h-14 px-4 flex items-center justify-between border-b border-gray-200/70 dark:border-white/5 shrink-0 bg-chatbg-light/80 dark:bg-chatbg-dark/80 backdrop-blur-md z-10">
+                <div class="flex items-center gap-3">
+                    <button id="open-sidebar-btn" onclick="toggleSidebar()" class="p-2 rounded-xl hover:bg-hoverbg-light dark:hover:bg-hoverbg-dark text-gray-600 dark:text-gray-300 transition-colors" title="القائمة الجانبية">
+                        <i data-lucide="panel-right" class="w-5 h-5"></i>
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <div class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        </div>
+                        <h1 class="font-bold text-base tracking-tight">Badr AI <span class="hidden sm:inline text-xs font-normal text-gray-500 dark:text-gray-400 mr-1">| مساعد بدر الشخصي</span></h1>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <!-- Theme Toggle -->
+                    <button onclick="toggleTheme()" class="p-2 rounded-xl hover:bg-hoverbg-light dark:hover:bg-hoverbg-dark text-gray-600 dark:text-gray-300 transition-colors" title="تبديل المظهر">
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Messages Scroll Container -->
+            <div id="chat-container" class="flex-1 overflow-y-auto px-4 sm:px-6 pb-36 pt-6 scroll-smooth">
+                
+                <!-- Welcome Screen (Shown when chat is empty) -->
+                <div id="welcome-screen" class="max-w-3xl mx-auto h-full flex flex-col items-center justify-center py-8 px-2">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20 mb-6">
+                        <i data-lucide="bot" class="w-9 h-9"></i>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-center mb-2">أهلاً بك يا بدر الدين 👋</h2>
+                    <p class="text-gray-500 dark:text-gray-400 text-center text-sm sm:text-base max-w-md mb-8">
+                        مساعدك الذكي الشخصي لدراسة علوم الحاسب، الرياضيات، الفيزياء، والبرمجة في جامعة أسيوط. كيف يمكنني مساعدتك اليوم؟
+                    </p>
+
+                    <!-- Quick-start Prompt Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-2xl">
+                        <button onclick="useQuickPrompt('اشرحلي مفهوم القيم الذاتية والمتجهات الذاتية (Eigenvalues & Eigenvectors) في الجبر الخطي مع مثال عددي مبسط وتطبيقها في علوم الحاسب.')" class="group text-right p-4 rounded-2xl border border-gray-200 dark:border-white/10 hover:bg-hoverbg-light dark:hover:bg-inputbg-dark transition-all flex items-start gap-3">
+                            <div class="p-2 rounded-lg bg-blue-500/10 text-blue-500 shrink-0 group-hover:scale-105 transition-transform">
+                                <i data-lucide="sigma" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-sm mb-1">الجبر الخطي والهندسة الفراغية</div>
+                                <div class="text-xs text-gray-500 dark:text-gray-400 line-clamp-2">شرح Eigenvalues & Eigenvectors مع مثال وتطبيق برمجي.</div>
+                            </div>
+                        </button>
+
+                        <button onclick="useQuickPrompt('حل لي مسألة في الفيزياء الحديثة عن تمدد الزمن (Time Dilation) في النسبية الخاصة، واشرح خطوات الحل والقانون المستخدم بالتفصيل.')" class="group text-right p-4 rounded-2xl border border-gray-200 dark:border-white/10 hover:bg-hoverbg-light dark:hover:bg-inputbg-dark transition-all flex items-start gap-3">
+                            <div class="p-2 rounded-lg bg-purple-500/10 text-purple-500 shrink-0 group-hover:scale-105 transition-transform">
+                                <i data-lucide="atom" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-sm mb-1">الفيزياء الحديثة والنسبية</div>
+                                <div class="text-xs text-gray-500 dark:text-gray-400 line-clamp-2">مسألة محلولة على تمدد الزمن في النسبية الخاصة.</div>
+                            </div>
+                        </button>
+
+                        <button onclick="useQuickPrompt('ساعدني في كتابة كود نظيف للتعامل مع REST API باستخدام JavaScript (async/await) مع معالجة الأخطاء وشرح كل جزء في الكود.')" class="group text-right p-4 rounded-2xl border border-gray-200 dark:border-white/10 hover:bg-hoverbg-light dark:hover:bg-inputbg-dark transition-all flex items-start gap-3">
+                            <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-500 shrink-0 group-hover:scale-105 transition-transform">
+                                <i data-lucide="code-2" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-sm mb-1">البرمجة وعلوم الحاسب</div>
+                                <div class="text-xs text-gray-500 dark:text-gray-400 line-clamp-2">التعامل مع REST APIs وكتابة كود احترافي ومنظم.</div>
+                            </div>
+                        </button>
+
+                        <button onclick="useQuickPrompt('لخص لي أهم خطوات تنظيم وقت المذاكرة لطلاب الفرقة الثانية علوم حاسب في جدول أسبوعي عملي يوازن بين المواد النظرية والتطبيق البرمجي.')" class="group text-right p-4 rounded-2xl border border-gray-200 dark:border-white/10 hover:bg-hoverbg-light dark:hover:bg-inputbg-dark transition-all flex items-start gap-3">
+                            <div class="p-2 rounded-lg bg-amber-500/10 text-amber-500 shrink-0 group-hover:scale-105 transition-transform">
+                                <i data-lucide="book-open-text" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-sm mb-1">تلخيص وتنظيم المذاكرة</div>
+                                <div class="text-xs text-gray-500 dark:text-gray-400 line-clamp-2">جدول عملي للموازنة بين المواد الدراسية والبرمجة.</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Messages List -->
+                <div id="messages-list" class="max-w-3xl mx-auto space-y-6 hidden">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Loading / Thinking Indicator -->
+                <div id="loading-indicator" class="max-w-3xl mx-auto mt-6 hidden">
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0 mt-0.5 border border-emerald-500/20">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        </div>
+                        <div class="flex items-center gap-2 py-2 text-sm text-gray-500 dark:text-gray-400">
+                            <span>جاري التفكير</span>
+                            <div class="flex items-center gap-1 pt-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dot-1"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dot-2"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dot-3"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Input Area -->
+            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-chatbg-light via-chatbg-light to-transparent dark:from-chatbg-dark dark:via-chatbg-dark pt-6 pb-4 px-4">
+                <div class="max-w-3xl mx-auto">
+                    <div class="relative flex items-end gap-2 bg-inputbg-light dark:bg-inputbg-dark rounded-3xl p-2 pr-4 border border-gray-200 dark:border-white/10 shadow-lg focus-within:border-emerald-500/50 transition-colors">
+                        <textarea 
+                            id="user-input" 
+                            rows="1" 
+                            placeholder="اكتب رسالتك هنا يا بدر..." 
+                            class="flex-1 bg-transparent border-0 focus:ring-0 focus:outline-none resize-none max-h-40 py-2.5 text-sm sm:text-base placeholder-gray-400 dark:placeholder-gray-500 leading-relaxed"
+                            oninput="autoResize(this)"
+                            onkeydown="handleKeyDown(event)"
+                        ></textarea>
+                        <button 
+                            id="send-btn" 
+                            onclick="sendMessage()" 
+                            class="w-10 h-10 rounded-full bg-emerald-600 hover:bg-emerald-500 disabled:bg-gray-300 dark:disabled:bg-white/10 disabled:text-gray-500 text-white flex items-center justify-center shrink-0 transition-all shadow-sm"
+                            title="إرسال"
+                        >
+                            <i data-lucide="arrow-up" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-center text-gray-400 dark:text-gray-500 mt-2.5">
+                        Badr AI مدعوم بذكاء Gemini • قد يرتكب الذكاء الاصطناعي أخطاءً، لذا تحقق من المعلومات العلمية الهامة.
+                    </p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Custom Toast Notification (Instead of alert) -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-4 py-2 rounded-full text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        تم النسخ بنجاح!
+    </div>
+
+    <script>
+        // --- Configuration & State ---
+        const apiKey = ""; // Canvas provides the key automatically when empty
+        const SYSTEM_INSTRUCTION = `أنت المساعد الذكي الشخصي (Badr AI) الخاص بـ "بدر الدين حامد البدري" (Badr Eldien Hamed Elbadry)، طالب في الفرقة الثانية بقسم علوم الحاسب، كلية العلوم، جامعة أسيوط في مصر.
+        تحدث بأسلوب ذكي، ودود، واضح، واحترافي باللغة العربية الطبيعية (أو الإنجليزية إذا سألك بها).
+        أنت متخصص في مساعدته في:
+        1. مواد علوم الحاسب والبرمجة وهياكل البيانات والخوارزميات والـ APIs.
+        2. الرياضيات (الجبر الخطي، الهندسة الفراغية، التفاضل والتكامل).
+        3. الفيزياء الحديثة والنسبية الخاصة.
+        4. تلخيص المحاضرات وتنظيم المذاكرة.
+        استخدم تنسيق Markdown بشكل منظم (عناوين، نقاط، خط عريض، وأكواد برمجية منظمة داخل كتل code blocks مع تحديد اللغة).`;
+
+        const STORAGE_KEY = 'badr_ai_chats_v1';
+        const THEME_KEY = 'badr_ai_theme';
+
+        let chats = [];
+        let currentChatId = null;
+        let isGenerating = false;
+
+        // --- Configure Marked.js with Custom Code Block Renderer ---
+        const renderer = new marked.Renderer();
+        renderer.code = function(code, language) {
+            // Handle marked v12+ object signature or legacy string signature
+            const codeText = typeof code === 'object' ? code.text : code;
+            const lang = (typeof code === 'object' ? code.lang : language) || 'plaintext';
+            let highlighted;
+            try {
+                if (lang && hljs.getLanguage(lang)) {
+                    highlighted = hljs.highlight(codeText, { language: lang }).value;
+                } else {
+                    highlighted = hljs.highlightAuto(codeText).value;
+                }
+            } catch (e) {
+                highlighted = escapeHtml(codeText);
+            }
+            const encodedCode = encodeURIComponent(codeText);
+            return `
+                <div class="relative group my-3 rounded-xl overflow-hidden border border-white/10 bg-[#121212]" dir="ltr">
+                    <div class="flex items-center justify-between px-4 py-2 bg-[#1e1e1e] text-gray-400 text-xs border-b border-white/10">
+                        <span class="font-mono uppercase tracking-wider">${escapeHtml(lang)}</span>
+                        <button onclick="copyCode(this, '${encodedCode}')" class="flex items-center gap-1.5 hover:text-white transition-colors">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>نسخ</span>
+                        </button>
+                    </div>
+                    <pre class="!m-0 !p-4 overflow-x-auto text-sm"><code class="hljs language-${escapeHtml(lang)}">${highlighted}</code></pre>
+                </div>
+            `;
+        };
+        marked.setOptions({ renderer, breaks: true, gfm: true });
+
+        // --- Initialization ---
+        window.onload = function() {
+            initTheme();
+            loadChats();
+            lucide.createIcons();
+            updateSendButtonState();
+        };
+
+        // --- Theme Handling ---
+        function initTheme() {
+            const savedTheme = localStorage.getItem(THEME_KEY);
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem(THEME_KEY, 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem(THEME_KEY, 'dark');
+            }
+        }
+
+        // --- Sidebar Handling ---
+        function toggleSidebar(forceState) {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            const isMobile = window.innerWidth < 1024;
+
+            if (isMobile) {
+                const isOpen = !sidebar.classList.contains('translate-x-full');
+                const shouldOpen = forceState !== undefined ? forceState : !isOpen;
+                if (shouldOpen) {
+                    sidebar.classList.remove('translate-x-full');
+                    backdrop.classList.remove('hidden');
+                } else {
+                    sidebar.classList.add('translate-x-full');
+                    backdrop.classList.add('hidden');
+                }
+            } else {
+                // Desktop collapse toggle
+                if (sidebar.classList.contains('lg:hidden')) {
+                    sidebar.classList.remove('lg:hidden');
+                    sidebar.classList.add('lg:flex');
+                } else {
+                    sidebar.classList.add('lg:hidden');
+                    sidebar.classList.remove('lg:flex');
+                }
+            }
+        }
+
+        // --- Storage & Chat Management ---
+        function loadChats() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                chats = raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                chats = [];
+            }
+            if (chats.length === 0) {
+                createNewChat();
+            } else {
+                currentChatId = chats[0].id;
+                renderSidebar();
+                renderMessages();
+            }
+        }
+
+        function saveChats() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(chats));
+            } catch (e) {
+                console.error("Failed to save chats", e);
+            }
+        }
+
+        function createNewChat() {
+            const newChat = {
+                id: 'chat_' + Date.now(),
+                title: 'محادثة جديدة',
+                messages: [],
+                updatedAt: Date.now()
+            };
+            chats.unshift(newChat);
+            currentChatId = newChat.id;
+            saveChats();
+            renderSidebar();
+            renderMessages();
+            if (window.innerWidth < 1024) toggleSidebar(false);
+            document.getElementById('user-input').focus();
+        }
+
+        function switchChat(chatId) {
+            if (isGenerating) return;
+            currentChatId = chatId;
+            renderSidebar();
+            renderMessages();
+            if (window.innerWidth < 1024) toggleSidebar(false);
+        }
+
+        function deleteChat(event, chatId) {
+            event.stopPropagation();
+            chats = chats.filter(c => c.id !== chatId);
+            if (chats.length === 0) {
+                createNewChat();
+            } else {
+                if (currentChatId === chatId) {
+                    currentChatId = chats[0].id;
+                }
+                saveChats();
+                renderSidebar();
+                renderMessages();
+            }
+            showToast('تم حذف المحادثة');
+        }
+
+        function getCurrentChat() {
+            return chats.find(c => c.id === currentChatId);
+        }
+
+        // --- UI Rendering ---
+        function renderSidebar() {
+            const list = document.getElementById('chat-history-list');
+            list.innerHTML = '';
+
+            chats.forEach(chat => {
+                const isActive = chat.id === currentChatId;
+                const item = document.createElement('div');
+                item.className = `group flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer transition-colors text-sm ${
+                    isActive 
+                        ? 'bg-hoverbg-light dark:bg-hoverbg-dark font-semibold text-gray-900 dark:text-white' 
+                        : 'text-gray-600 dark:text-gray-300 hover:bg-hoverbg-light/70 dark:hover:bg-hoverbg-dark/60'
+                }`;
+                item.onclick = () => switchChat(chat.id);
+
+                item.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <i data-lucide="message-square" class="w-4 h-4 shrink-0 ${isActive ? 'text-emerald-500' : 'text-gray-400'}"></i>
+                        <span class="truncate">${escapeHtml(chat.title)}</span>
+                    </div>
+                    <button onclick="deleteChat(event, '${chat.id}')" class="opacity-0 group-hover:opacity-100 p-1 rounded-lg hover:bg-red-500/15 hover:text-red-500 text-gray-400 transition-all shrink-0" title="حذف">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                `;
+                list.appendChild(item);
+            });
+            lucide.createIcons();
+        }
+
+        function renderMessages() {
+            const chat = getCurrentChat();
+            const welcome = document.getElementById('welcome-screen');
+            const messagesList = document.getElementById('messages-list');
+
+            if (!chat || chat.messages.length === 0) {
+                welcome.classList.remove('hidden');
+                messagesList.classList.add('hidden');
+                messagesList.innerHTML = '';
+                return;
+            }
+
+            welcome.classList.add('hidden');
+            messagesList.classList.remove('hidden');
+            messagesList.innerHTML = '';
+
+            chat.messages.forEach(msg => {
+                const row = document.createElement('div');
+                if (msg.role === 'user') {
+                    row.className = 'flex justify-start';
+                    row.innerHTML = `
+                        <div class="flex items-start gap-3 max-w-[85%] sm:max-w-[78%] mr-auto">
+                            <div class="bg-inputbg-light dark:bg-inputbg-dark px-4 py-3 rounded-2xl rounded-tl-sm text-sm sm:text-base leading-relaxed whitespace-pre-wrap border border-gray-200/70 dark:border-white/5 shadow-sm">${escapeHtml(msg.text)}</div>
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white text-xs font-bold shrink-0 mt-0.5">ب</div>
+                        </div>
+                    `;
+                } else {
+                    row.className = 'flex items-start gap-4';
+                    row.innerHTML = `
+                        <div class="w-8 h-8 rounded-full bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0 mt-0.5 border border-emerald-500/20">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        </div>
+                        <div class="flex-1 min-w-0 markdown-body text-gray-800 dark:text-gray-100">
+                            ${marked.parse(msg.text)}
+                        </div>
+                    `;
+                }
+                messagesList.appendChild(row);
+            });
+
+            lucide.createIcons();
+            scrollToBottom();
+        }
+
+        function scrollToBottom() {
+            const container = document.getElementById('chat-container');
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function autoResize(textarea) {
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 160) + 'px';
+            updateSendButtonState();
+        }
+
+        function updateSendButtonState() {
+            const input = document.getElementById('user-input');
+            const btn = document.getElementById('send-btn');
+            btn.disabled = isGenerating || input.value.trim().length === 0;
+        }
+
+        function handleKeyDown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        function useQuickPrompt(text) {
+            const input = document.getElementById('user-input');
+            input.value = text;
+            autoResize(input);
+            sendMessage();
+        }
+
+        // --- Messaging & Gemini API Integration ---
+        async function sendMessage() {
+            const input = document.getElementById('user-input');
+            const text = input.value.trim();
+            if (!text || isGenerating) return;
+
+            const chat = getCurrentChat();
+            if (!chat) return;
+
+            // Reset input
+            input.value = '';
+            input.style.height = 'auto';
+
+            // Update chat title if it's the first message
+            if (chat.messages.length === 0) {
+                chat.title = text.length > 35 ? text.substring(0, 35) + '...' : text;
+            }
+
+            // Push user message
+            chat.messages.push({ role: 'user', text });
+            chat.updatedAt = Date.now();
+            saveChats();
+            renderSidebar();
+            renderMessages();
+
+            // Set loading state
+            isGenerating = true;
+            updateSendButtonState();
+            document.getElementById('loading-indicator').classList.remove('hidden');
+            scrollToBottom();
+
+            try {
+                const aiText = await callGeminiAPI(chat.messages);
+                chat.messages.push({ role: 'model', text: aiText });
+                chat.updatedAt = Date.now();
+                saveChats();
+            } catch (error) {
+                chat.messages.push({
+                    role: 'model',
+                    text: 'عذراً يا بدر، حدث خطأ أثناء الاتصال بالذكاء الاصطناعي. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.'
+                });
+            } finally {
+                isGenerating = false;
+                document.getElementById('loading-indicator').classList.add('hidden');
+                updateSendButtonState();
+                renderMessages();
+            }
+        }
+
+        async function callGeminiAPI(messages, retries = 3) {
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            // Format conversation history for Gemini API
+            const contents = messages.map(m => ({
+                role: m.role === 'user' ? 'user' : 'model',
+                parts: [{ text: m.text }]
+            }));
+
+            const payload = {
+                contents,
+                systemInstruction: {
+                    parts: [{ text: SYSTEM_INSTRUCTION }]
+                }
+            };
+
+            for (let attempt = 0; attempt < retries; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const candidate = result.candidates?.[0];
+                    const responseText = candidate?.content?.parts?.[0]?.text;
+
+                    if (responseText) {
+                        return responseText;
+                    } else {
+                        throw new Error('Empty response from Gemini');
+                    }
+                } catch (err) {
+                    if (attempt === retries - 1) throw err;
+                    // Exponential backoff: 1s, 2s, 4s
+                    await new Promise(resolve => setTimeout(resolve, Math.pow(2, attempt) * 1000));
+                }
+            }
+        }
+
+        // --- Utility Functions ---
+        function escapeHtml(unsafe) {
+            return String(unsafe)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function copyCode(button, encodedCode) {
+            const code = decodeURIComponent(encodedCode);
+            const textarea = document.createElement('textarea');
+            textarea.value = code;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const span = button.querySelector('span');
+                if (span) {
+                    const original = span.textContent;
+                    span.textContent = 'تم النسخ!';
+                    setTimeout(() => { span.textContent = original; }, 2000);
+                }
+                showToast('تم نسخ الكود بنجاح!');
+            } catch (err) {
+                showToast('تعذر نسخ الكود');
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2200);
+        }
+    </script>
+</body>
+</html>
