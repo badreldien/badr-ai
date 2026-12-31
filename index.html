@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>بدر AI — مساعد الذكاء الاصطناعي الشخصي</title>
-  <meta name="description" content="بدر AI هو مساعد ذكاء اصطناعي شخصي وتطبيق ويب للمحادثة من تطوير بدر الدين حامد البدري ابو هنتش." />
-  <meta name="keywords" content="بدر AI, Badr AI, بدر الدين البدري, ذكاء اصطناعي, شات AI" />
-  <meta name="robots" content="index, follow" />
+    <meta name="description" content="بدر AI هو مساعد ذكاء اصطناعي شخصي وتطبيق ويب للمحادثة من تطوير بدر الدين حامد البدري ابو هنتش." />
+    <meta name="keywords" content="بدر AI, Badr AI, بدر الدين البدري, ذكاء اصطناعي, شات AI" />
+    <meta name="robots" content="index, follow" />
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Cairo -->
@@ -163,7 +163,7 @@
 
         <!-- Collapsible Sidebar (Right side for RTL) -->
         <aside id="sidebar" class="sidebar-transition fixed lg:relative inset-y-0 right-0 z-30 w-72 bg-sidebar-light dark:bg-sidebar-dark border-l border-gray-200 dark:border-white/10 flex flex-col shrink-0 translate-x-full lg:translate-x-0">
-            
+
             <!-- Sidebar Header: New Chat & Close -->
             <div class="p-3 flex items-center gap-2">
                 <button onclick="createNewChat()" class="flex-1 flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-transparent hover:bg-hoverbg-light dark:hover:bg-hoverbg-dark border border-gray-200 dark:border-white/10 transition-colors text-sm font-medium">
@@ -201,7 +201,7 @@
 
         <!-- Main Chat Area -->
         <main class="flex-1 flex flex-col min-w-0 h-full relative">
-            
+
             <!-- Top Header -->
             <header class="h-14 px-4 flex items-center justify-between border-b border-gray-200/70 dark:border-white/5 shrink-0 bg-chatbg-light/80 dark:bg-chatbg-dark/80 backdrop-blur-md z-10">
                 <div class="flex items-center gap-3">
@@ -227,7 +227,7 @@
 
             <!-- Messages Scroll Container -->
             <div id="chat-container" class="flex-1 overflow-y-auto px-4 sm:px-6 pb-36 pt-6 scroll-smooth">
-                
+
                 <!-- Welcome Screen (Shown when chat is empty) -->
                 <div id="welcome-screen" class="max-w-3xl mx-auto h-full flex flex-col items-center justify-center py-8 px-2">
                     <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20 mb-6">
@@ -310,17 +310,17 @@
             <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-chatbg-light via-chatbg-light to-transparent dark:from-chatbg-dark dark:via-chatbg-dark pt-6 pb-4 px-4">
                 <div class="max-w-3xl mx-auto">
                     <div class="relative flex items-end gap-2 bg-inputbg-light dark:bg-inputbg-dark rounded-3xl p-2 pr-4 border border-gray-200 dark:border-white/10 shadow-lg focus-within:border-emerald-500/50 transition-colors">
-                        <textarea 
-                            id="user-input" 
-                            rows="1" 
-                            placeholder="اكتب رسالتك هنا يا بدر..." 
+                        <textarea
+                            id="user-input"
+                            rows="1"
+                            placeholder="اكتب رسالتك هنا يا بدر..."
                             class="flex-1 bg-transparent border-0 focus:ring-0 focus:outline-none resize-none max-h-40 py-2.5 text-sm sm:text-base placeholder-gray-400 dark:placeholder-gray-500 leading-relaxed"
                             oninput="autoResize(this)"
                             onkeydown="handleKeyDown(event)"
                         ></textarea>
-                        <button 
-                            id="send-btn" 
-                            onclick="sendMessage()" 
+                        <button
+                            id="send-btn"
+                            onclick="sendMessage()"
                             class="w-10 h-10 rounded-full bg-emerald-600 hover:bg-emerald-500 disabled:bg-gray-300 dark:disabled:bg-white/10 disabled:text-gray-500 text-white flex items-center justify-center shrink-0 transition-all shadow-sm"
                             title="إرسال"
                         >
@@ -336,21 +336,21 @@
         </main>
     </div>
 
-    <!-- Custom Toast Notification (Instead of alert) -->
+    <!-- Custom Toast Notification -->
     <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-4 py-2 rounded-full text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50">
         تم النسخ بنجاح!
     </div>
 
     <script>
         // --- Configuration & State ---
-        const apiKey = ""; // Canvas provides the key automatically when empty
+        const WORKER_URL = "https://ancient-credit-e1e5.badreldenhamed2007.workers.dev";
         const SYSTEM_INSTRUCTION = `أنت المساعد الذكي الشخصي (Badr AI) الخاص بـ "بدر الدين حامد البدري" (Badr Eldien Hamed Elbadry)، طالب في الفرقة الثانية بقسم علوم الحاسب، كلية العلوم، جامعة أسيوط في مصر.
         تحدث بأسلوب ذكي، ودود، واضح، واحترافي باللغة العربية الطبيعية (أو الإنجليزية إذا سألك بها).
         أنت متخصص في مساعدته في:
-        1. مواد علوم الحاسب والبرمجة وهياكل البيانات والخوارزميات والـ APIs.
-        2. الرياضيات (الجبر الخطي، الهندسة الفراغية، التفاضل والتكامل).
-        3. الفيزياء الحديثة والنسبية الخاصة.
-        4. تلخيص المحاضرات وتنظيم المذاكرة.
+1. مواد علوم الحاسب والبرمجة وهياكل البيانات والخوارزميات والـ APIs.
+2. الرياضيات (الجبر الخطي، الهندسة الفراغية، التفاضل والتكامل).
+3. الفيزياء الحديثة والنسبية الخاصة.
+4. تلخيص المحاضرات وتنظيم المذاكرة.
         استخدم تنسيق Markdown بشكل منظم (عناوين، نقاط، خط عريض، وأكواد برمجية منظمة داخل كتل code blocks مع تحديد اللغة).`;
 
         const STORAGE_KEY = 'badr_ai_chats_v1';
@@ -363,7 +363,6 @@
         // --- Configure Marked.js with Custom Code Block Renderer ---
         const renderer = new marked.Renderer();
         renderer.code = function(code, language) {
-            // Handle marked v12+ object signature or legacy string signature
             const codeText = typeof code === 'object' ? code.text : code;
             const lang = (typeof code === 'object' ? code.lang : language) || 'plaintext';
             let highlighted;
@@ -438,7 +437,6 @@
                     backdrop.classList.add('hidden');
                 }
             } else {
-                // Desktop collapse toggle
                 if (sidebar.classList.contains('lg:hidden')) {
                     sidebar.classList.remove('lg:hidden');
                     sidebar.classList.add('lg:flex');
@@ -527,8 +525,8 @@
                 const isActive = chat.id === currentChatId;
                 const item = document.createElement('div');
                 item.className = `group flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer transition-colors text-sm ${
-                    isActive 
-                        ? 'bg-hoverbg-light dark:bg-hoverbg-dark font-semibold text-gray-900 dark:text-white' 
+                    isActive
+                        ? 'bg-hoverbg-light dark:bg-hoverbg-dark font-semibold text-gray-900 dark:text-white'
                         : 'text-gray-600 dark:text-gray-300 hover:bg-hoverbg-light/70 dark:hover:bg-hoverbg-dark/60'
                 }`;
                 item.onclick = () => switchChat(chat.id);
@@ -622,7 +620,7 @@
             sendMessage();
         }
 
-        // --- Messaging & Gemini API Integration ---
+        // --- Messaging & Cloudflare Worker -> Gemini API Integration ---
         async function sendMessage() {
             const input = document.getElementById('user-input');
             const text = input.value.trim();
@@ -654,109 +652,86 @@
             scrollToBottom();
 
             try {
-                const aiText = await callGeminiAPI(chat.messages);
-                chat.messages.push({ role: 'model', text: aiText });
+                const contents = chat.messages.map(m => ({
+                    role: m.role === 'user' ? 'user' : 'model',
+                    parts: [{ text: m.text }]
+                }));
+
+                const response = await fetch(WORKER_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        systemInstruction: {
+                            parts: [{ text: SYSTEM_INSTRUCTION }]
+                        },
+                        contents
+                    })
+                });
+
+                const rawText = await response.text();
+                let data = null;
+                try {
+                    data = JSON.parse(rawText);
+                } catch (_) {
+                    data = null;
+                }
+
+                if (!response.ok) {
+                    const errMsg = data?.error?.message || rawText || `HTTP ${response.status}`;
+                    throw new Error(errMsg);
+                }
+
+                const replyText =
+                    data?.candidates?.[0]?.content?.parts
+                        ?.map(p => p.text || '')
+                        .join('')
+                        .trim() || 'لم يصل رد نصي من النموذج.';
+
+                chat.messages.push({ role: 'model', text: replyText });
                 chat.updatedAt = Date.now();
                 saveChats();
-            } catch (error) {
-                chat.messages.push({
-                    role: 'model',
-                    text: 'عذراً يا بدر، حدث خطأ أثناء الاتصال بالذكاء الاصطناعي. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.'
-                });
+                renderMessages();
+            } catch (err) {
+                const errorMessage = `⚠️ تعذر الاتصال بالمساعد: ${escapeHtml(err.message || 'خطأ غير معروف')}`;
+                chat.messages.push({ role: 'model', text: errorMessage });
+                saveChats();
+                renderMessages();
             } finally {
                 isGenerating = false;
                 document.getElementById('loading-indicator').classList.add('hidden');
                 updateSendButtonState();
-                renderMessages();
+                scrollToBottom();
             }
         }
 
-        async function callGeminiAPI(messages, retries = 3) {
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-            // Format conversation history for Gemini API
-            const contents = messages.map(m => ({
-                role: m.role === 'user' ? 'user' : 'model',
-                parts: [{ text: m.text }]
-            }));
-
-            const payload = {
-                contents,
-                systemInstruction: {
-                    parts: [{ text: SYSTEM_INSTRUCTION }]
-                }
-            };
-
-            for (let attempt = 0; attempt < retries; attempt++) {
-                try {
-                    const response = await fetch(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-
-                    if (!response.ok) {
-                        throw new Error(`HTTP ${response.status}`);
-                    }
-
-                    const result = await response.json();
-                    const candidate = result.candidates?.[0];
-                    const responseText = candidate?.content?.parts?.[0]?.text;
-
-                    if (responseText) {
-                        return responseText;
-                    } else {
-                        throw new Error('Empty response from Gemini');
-                    }
-                } catch (err) {
-                    if (attempt === retries - 1) throw err;
-                    // Exponential backoff: 1s, 2s, 4s
-                    await new Promise(resolve => setTimeout(resolve, Math.pow(2, attempt) * 1000));
-                }
-            }
-        }
-
-        // --- Utility Functions ---
-        function escapeHtml(unsafe) {
-            return String(unsafe)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
+        // --- Helpers ---
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
         function copyCode(button, encodedCode) {
             const code = decodeURIComponent(encodedCode);
-            const textarea = document.createElement('textarea');
-            textarea.value = code;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            document.body.appendChild(textarea);
-            textarea.select();
-            try {
-                document.execCommand('copy');
-                const span = button.querySelector('span');
-                if (span) {
-                    const original = span.textContent;
-                    span.textContent = 'تم النسخ!';
-                    setTimeout(() => { span.textContent = original; }, 2000);
-                }
-                showToast('تم نسخ الكود بنجاح!');
-            } catch (err) {
-                showToast('تعذر نسخ الكود');
-            } finally {
-                document.body.removeChild(textarea);
-            }
+            navigator.clipboard.writeText(code).then(() => {
+                const label = button.querySelector('span');
+                const original = label ? label.textContent : 'نسخ';
+                if (label) label.textContent = 'تم النسخ';
+                showToast('تم نسخ الكود!');
+                setTimeout(() => {
+                    if (label) label.textContent = original;
+                }, 1500);
+            });
         }
 
         function showToast(message) {
             const toast = document.getElementById('toast');
             toast.textContent = message;
             toast.classList.remove('opacity-0');
-            setTimeout(() => {
-                toast.classList.add('opacity-0');
-            }, 2200);
+            setTimeout(() => toast.classList.add('opacity-0'), 1800);
         }
     </script>
 </body>
